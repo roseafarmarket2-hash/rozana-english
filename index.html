@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171a20">
+<title>ROZANA ENGLISH</title>
+<style>
+:root{--bg:#f5f3ee;--ink:#20232a;--gold:#b88a36;--dark:#171a20;--card:#fff;--muted:#777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:var(--dark);color:#fff;padding:22px 18px 25px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:760px;margin:auto;padding:0 14px}header .brand{font-weight:850;letter-spacing:1.5px;font-size:24px}header p{margin:5px 0 0;color:#e2c98e;font-size:13px}
+main{padding:18px 0 40px}.eyebrow{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1px}
+h1{font-size:23px;margin:8px 0}h2{font-size:19px;margin:6px 0 12px}
+.card{background:var(--card);border:1px solid #e8e3d9;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #25252508}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#fff;border:1px solid #e7dfd1;border-radius:15px;padding:16px;text-align:left;cursor:pointer}
+.tile strong{display:block;font-size:15px;margin:8px 0 4px}.tile small{color:var(--muted)}button{border:0;border-radius:12px;padding:12px 14px;background:var(--dark);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button.gold{background:var(--gold);color:#171a20}button.light{background:#eee9df;color:#262626}button:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.listitem{width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid #eee8de;margin:5px 0;display:flex;justify-content:space-between;align-items:center}
+.listitem span:last-child{font-size:12px;color:var(--gold)}
+.bubble{padding:13px;border-radius:15px;margin:10px 0;background:#f0eee9}
+.bubble.you{background:#e8f2e9;margin-left:18px}.who{font-size:11px;color:var(--gold);font-weight:800;margin-bottom:5px}.english{font-size:18px;font-weight:700}.arabic{font-size:15px;color:#626262;margin-top:7px;display:none}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd5c8;border-radius:12px;font:inherit;background:#fff;color:#222}
+textarea{min-height:82px;resize:vertical}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+.progress{height:7px;background:#e8e2d8;border-radius:10px;overflow:hidden}.progress i{display:block;background:var(--gold);height:100%;width:0}
+footer{text-align:center;color:#888;font-size:12px;padding:20px}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.tile{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">ROZANA ENGLISH</div><p>Learn English · Speak with confidence</p></div></header>
+<main class="wrap">
+<section id="home">
+ <div class="eyebrow">YOUR PERSONAL ENGLISH PRACTICE</div><h1>مرحباً بك في مدرسك للغة الإنجليزية</h1>
+ <p class="muted">تدرّب على مواقف الحياة اليومية والأعمال، واستعن بالترجمة عند الحاجة.</p>
+ <div class="grid">
+  <button class="tile" onclick="showLessons('daily')"><div>✈️</div><strong>Daily English</strong><small>الحياة اليومية · 20 محادثة</small></button>
+  <button class="tile" onclick="showLessons('business')"><div>💼</div><strong>Business English</strong><small>الأعمال والتجارة · 20 محادثة</small></button>
+  <button class="tile" onclick="showFree()"><div>🗣️</div><strong>Free Conversation</strong><small>محادثة حرة مع المدرس</small></button>
+  <button class="tile" onclick="showVocab()"><div>📚</div><strong>Vocabulary</strong><small>دفتر الكلمات</small></button>
+ </div>
+ <div class="card"><div class="between"><strong>تقدمك في التعلم</strong><span id="doneCount">0 / 40</span></div><div class="progress" style="margin-top:10px"><i id="progressBar"></i></div><p class="muted">يُحفظ تقدم الدروس على هذا الجهاز.</p></div>
+</section>
+<section id="lessons" class="hidden"><div class="row"><button class="light" onclick="home()">← الرئيسية</button></div><div class="eyebrow" id="lessonEyebrow"></div><h2 id="lessonHeading"></h2><div id="lessonList"></div></section>
+<section id="chat" class="hidden"><div class="row"><button class="light" onclick="backLessons()">← المحادثات</button></div><div class="eyebrow">ENGLISH TEACHER · MR. JAMES</div><h2 id="chatTitle"></h2><p class="muted">اقرأ الجملة، استمع إليها، ثم أجب بالإنجليزية.</p><div id="chatMessages"></div>
+ <div class="row"><button class="gold" onclick="toggleTranslations()">إظهار / إخفاء الترجمة</button><button class="light" onclick="speakLast()">🔊 استمع</button><button class="light" onclick="markDone()">✓ أكملت الدرس</button></div>
+ <div class="card"><label for="answer"><strong>اكتب إجابتك بالإنجليزية</strong></label><textarea id="answer" placeholder="Type your answer here..."></textarea><div class="row" style="margin-top:8px"><button onclick="sendAnswer()">إرسال الإجابة</button><button class="light" onclick="voiceInput()">🎙️ تحدث</button></div><p class="muted" id="feedback">ملاحظة: التصحيح الذكي المباشر يحتاج إلى ربط خدمة ذكاء اصطناعي.</p></div>
+</section>
+<section id="free" class="hidden"><button class="light" onclick="home()">← الرئيسية</button><h2>محادثة حرة</h2><div class="card"><p>اكتب موضوعاً تريد التدرب عليه، أو ابدأ بجملة إنجليزية.</p><textarea id="freeText" placeholder="Hello teacher, I want to practice..."></textarea><button style="margin-top:8px" onclick="freeReply()">إرسال</button><div id="freeResult" class="muted"></div><p class="muted">هذه واجهة تجريبية. الردود الذكية الحقيقية تتطلب إعداد خادم آمن ومفتاح API.</p></div></section>
+<section id="vocab" class="hidden"><button class="light" onclick="home()">← الرئيسية</button><h2>دفتر الكلمات</h2><div class="card"><p class="muted">أضف الكلمات التي تريد مراجعتها.</p><input id="wordEn" placeholder="English word"><input id="wordAr" style="margin-top:8px" placeholder="المعنى بالعربية"><button style="margin-top:8px" onclick="addWord()">حفظ الكلمة</button></div><div id="words"></div></section>
+</main><footer>ROZANA ENGLISH · Learning prototype 1.0</footer>
+<script>
+const daily=[
+["Meeting a friend","مقابلة صديق"],["Talking about family","الحديث عن العائلة"],["At the airport","في المطار"],["Booking a flight","حجز رحلة طيران"],["On the airplane","داخل الطائرة"],["At the hotel","في الفندق"],["Booking a hotel room","حجز غرفة فندقية"],["At a restaurant","في المطعم"],["Ordering food and drinks","طلب الطعام والشراب"],["Taking a taxi","استقلال سيارة أجرة"],["At the supermarket","في السوبرماركت"],["At the fruit and vegetable shop","في محل الخضار والفواكه"],["At the hospital","في المستشفى"],["At the pharmacy","في الصيدلية"],["At the bank","في البنك"],["At a clothing store","في متجر الملابس"],["Asking for directions","السؤال عن الاتجاهات"],["At the bus station","في محطة الحافلات"],["Talking to neighbours","الحديث مع الجيران"],["A phone call","مكالمة هاتفية"]];
+const business=[
+["Business introductions","التعارف في العمل"],["Meeting the company manager","اجتماع مع مدير الشركة"],["Talking to the accountant","الحديث مع المحاسب"],["Checking invoices and accounts","مراجعة الفواتير والحسابات"],["At the bank","في البنك"],["Government office","في الدوائر الحكومية"],["Tax and customs","الضرائب والجمارك"],["Negotiating with a supplier","التفاوض مع المورد"],["Negotiating with a buyer","التفاوض مع المشتري"],["Requesting a quotation","طلب عرض سعر"],["Receiving and sending goods","استلام وإرسال البضائع"],["Import and export","الاستيراد والتصدير"],["Air and sea freight","الشحن الجوي والبحري"],["Discussing prices","مناقشة الأسعار"],["Signing contracts","توقيع العقود"],["Solving customer problems","حل مشكلات العملاء"],["Staff meeting","اجتماع الموظفين"],["Business correspondence","المراسلات التجارية"],["Meeting an investor","مقابلة مستثمر"],["Business planning","التخطيط التجاري"]];
+const scripts=[
+[["Teacher","Good morning! How are you today?","صباح الخير! كيف حالك اليوم؟"],["You","I'm fine, thank you. How are you?","أنا بخير، شكراً. كيف حالك؟"],["Teacher","I'm doing well. What are you doing today?","أنا بخير. ماذا ستفعل اليوم؟"]],
+[["Teacher","Could you tell me a little about your family?","هل يمكنك أن تخبرني قليلاً عن عائلتك؟"],["You","I have a family and we live together.","لدي عائلة ونعيش معاً."],["Teacher","That's nice. How many people are in your family?","هذا جميل. كم شخصاً في عائلتك؟"]],
+[["Teacher","Good morning. May I see your passport, please?","صباح الخير. هل يمكنني رؤية جواز سفرك؟"],["You","Certainly. Here is my passport.","بالتأكيد. تفضل جواز سفري."],["Teacher","Where are you travelling today?","إلى أين تسافر اليوم؟"]],
+[["Teacher","Where would you like to fly?","إلى أين ترغب في السفر؟"],["You","I'd like to book a flight to Dubai.","أود حجز رحلة إلى دبي."],["Teacher","What date would you prefer?","ما التاريخ الذي تفضله؟"]],
+[["Teacher","Would you like something to drink?","هل ترغب في شيء تشربه؟"],["You","Yes, could I have some water, please?","نعم، هل يمكنني الحصول على بعض الماء من فضلك؟"],["Teacher","Of course. I'll bring it shortly.","بالتأكيد. سأحضره بعد قليل."]],
+[["Teacher","Welcome to our hotel. Do you have a reservation?","مرحباً بك في فندقنا. هل لديك حجز؟"],["You","Yes, I have a reservation under my name.","نعم، لدي حجز باسمي."],["Teacher","May I have your passport, please?","هل يمكنني رؤية جواز سفرك؟"]],
+[["Teacher","How many nights would you like to stay?","كم ليلة ترغب في الإقامة؟"],["You","I'd like to book a room for three nights.","أود حجز غرفة لثلاث ليالٍ."],["Teacher","Would you prefer a single or double room?","هل تفضل غرفة مفردة أم مزدوجة؟"]],
+[["Teacher","Good evening. Do you have a table reservation?","مساء الخير. هل لديك حجز طاولة؟"],["You","No, do you have a table for two?","لا، هل لديكم طاولة لشخصين؟"],["Teacher","Certainly. Please follow me.","بالتأكيد. تفضل معي."]],
+[["Teacher","Are you ready to order?","هل أنت مستعد لطلب الطعام؟"],["You","I'd like grilled chicken and a glass of water.","أريد دجاجاً مشوياً وكوباً من الماء."],["Teacher","Certainly. Anything else?","بالتأكيد. هل تريد شيئاً آخر؟"]],
+[["Teacher","Where would you like to go?","إلى أين ترغب في الذهاب؟"],["You","Please take me to the city centre.","من فضلك خذني إلى وسط المدينة."],["Teacher","Do you have a preferred route?","هل لديك طريق مفضل؟"]]
+];
+function sampleFor(i,biz){
+ if(!biz && scripts[i])return scripts[i];
+ if(biz)return [["Teacher","Good morning. How can we discuss this business matter?","صباح الخير. كيف يمكننا مناقشة هذا الموضوع التجاري؟"],["You","I'd like to review the details and agree on the next steps.","أود مراجعة التفاصيل والاتفاق على الخطوات التالية."],["Teacher","Certainly. Could you explain your requirements?","بالتأكيد. هل يمكنك توضيح متطلباتك؟"]];
+ const title=daily[i][0].toLowerCase();
+ return [["Teacher","Hello! Welcome. How can I help you with "+title+"?","مرحباً! أهلاً بك. كيف يمكنني مساعدتك في هذا الموقف؟"],["You","Could you please help me?","هل يمكنك مساعدتي من فضلك؟"],["Teacher","Of course. What would you like to know?","بالتأكيد. ماذا تريد أن تعرف؟"]];
+}
+let mode='daily',current=-1,translations=true;
+const ids=['home','lessons','chat','free','vocab'];
+function page(id){ids.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function home(){page('home');updateProgress()}
+function showLessons(m){mode=m;page('lessons');document.getElementById('lessonEyebrow').textContent=m==='daily'?'STAGE 1':'STAGE 2';document.getElementById('lessonHeading').textContent=m==='daily'?'Daily English · الحياة اليومية':'Business English · الإنجليزية التجارية';let arr=m==='daily'?daily:business;document.getElementById('lessonList').innerHTML=arr.map((x,i)=>`<button class="listitem" onclick="openLesson(${i})"><span>${String(i+1).padStart(2,'0')}. ${x[0]}<br><small>${x[1]}</small></span><span>ابدأ ←</span></button>`).join('')}
+function openLesson(i){current=i;page('chat');let arr=mode==='daily'?daily:business;document.getElementById('chatTitle').textContent=arr[i][0]+' · '+arr[i][1];renderMessages()}
+function renderMessages(){let arr=sampleFor(current,mode==='business');document.getElementById('chatMessages').innerHTML=arr.map((m,i)=>`<div class="bubble ${m[0]==='You'?'you':''}"><div class="who">${m[0]==='You'?'YOU':'MR. JAMES · TEACHER'}</div><div class="english">${m[1]}</div><div class="arabic" style="display:${translations?'block':'none'}">${m[2]}</div></div>`).join('')}
+function toggleTranslations(){translations=!translations;renderMessages()}
+function speakLast(){let arr=sampleFor(current,mode==='business');let msg=arr[0][1];if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(msg);u.lang='en-US';speechSynthesis.speak(u)}else alert('ميزة النطق غير مدعومة في هذا المتصفح')}
+function sendAnswer(){let v=document.getElementById('answer').value.trim();if(!v)return;let box=document.createElement('div');box.className='bubble you';box.innerHTML='<div class="who">YOUR ANSWER</div><div class="english"></div>';box.querySelector('.english').textContent=v;document.getElementById('chatMessages').appendChild(box);document.getElementById('answer').value='';document.getElementById('feedback').textContent='تمت إضافة إجابتك إلى المحادثة التجريبية. ربط التصحيح الذكي سيكون في مرحلة لاحقة.'}
+function voiceInput(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert('التعرف على الصوت غير متاح في هذا المتصفح.');return}let r=new R();r.lang='en-US';r.onresult=e=>document.getElementById('answer').value=e.results[0][0].transcript;r.start()}
+function backLessons(){showLessons(mode)}
+function markDone(){let key='rozanaDone',a=JSON.parse(localStorage.getItem(key)||'[]'),id=mode+'-'+current;if(!a.includes(id))a.push(id);localStorage.setItem(key,JSON.stringify(a));alert('تم تسجيل إكمال الدرس.');updateProgress()}
+function updateProgress(){let n=JSON.parse(localStorage.getItem('rozanaDone')||'[]').length;document.getElementById('doneCount').textContent=n+' / 40';document.getElementById('progressBar').style.width=(n/40*100)+'%'}
+function showFree(){page('free')}
+function freeReply(){let v=document.getElementById('freeText').value.trim();if(!v)return;document.getElementById('freeResult').textContent='Your message: '+v+' — سيحتاج المدرس الذكي إلى ربط خدمة AI حتى يتمكن من الرد بحرية.'}
+function showVocab(){page('vocab');renderWords()}
+function addWord(){let en=document.getElementById('wordEn').value.trim(),ar=document.getElementById('wordAr').value.trim();if(!en||!ar)return;let a=JSON.parse(localStorage.getItem('rozanaWords')||'[]');a.push([en,ar]);localStorage.setItem('rozanaWords',JSON.stringify(a));document.getElementById('wordEn').value='';document.getElementById('wordAr').value='';renderWords()}
+function renderWords(){let a=JSON.parse(localStorage.getItem('rozanaWords')||'[]');document.getElementById('words').innerHTML=a.map(x=>`<div class="card"><strong>${escapeHtml(x[0])}</strong><div class="muted">${escapeHtml(x[1])}</div></div>`).join('')||'<p class="muted">لم تضف كلمات بعد.</p>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+updateProgress();
+</script>
+</body></html>
